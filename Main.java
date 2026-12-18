@@ -5,71 +5,59 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        int[] rooms = {101, 102, 103, 104, 105};
-        boolean[] booked = new boolean[5];
-        String[] names = new String[5];
-
+        double balance = 10000;
+        int shares = 0;
+        double price = 500;
         int choice;
 
+        System.out.println("STOCK TRADING PLATFORM");
+
         do {
-            System.out.println("\nHOTEL RESERVATION SYSTEM");
-            System.out.println("1. View Rooms");
-            System.out.println("2. Book Room");
-            System.out.println("3. Cancel Booking");
-            System.out.println("4. View Booking Details");
+            System.out.println("\n1. View Stock Price");
+            System.out.println("2. Buy Stocks");
+            System.out.println("3. Sell Stocks");
+            System.out.println("4. View Portfolio");
             System.out.println("5. Exit");
 
             System.out.print("Enter your choice: ");
             choice = sc.nextInt();
 
             if (choice == 1) {
-                for (int i = 0; i < 5; i++) {
-                    System.out.println("Room " + rooms[i] + " : "
-                            + (booked[i] ? "Booked" : "Available"));
-                }
+                System.out.println("Stock Price: Rs." + price);
             }
 
             else if (choice == 2) {
-                System.out.print("Enter room number: ");
-                int room = sc.nextInt();
+                System.out.print("Enter shares to buy: ");
+                int buy = sc.nextInt();
 
-                int index = room - 101;
+                double cost = buy * price;
 
-                if (index >= 0 && index < 5 && !booked[index]) {
-                    sc.nextLine();
-
-                    System.out.print("Enter your name: ");
-                    names[index] = sc.nextLine();
-
-                    booked[index] = true;
-                    System.out.println("Room booked successfully!");
+                if (buy > 0 && cost <= balance) {
+                    shares = shares + buy;
+                    balance = balance - cost;
+                    System.out.println("Stock purchased successfully!");
                 } else {
-                    System.out.println("Room not available!");
+                    System.out.println("Insufficient balance!");
                 }
             }
 
             else if (choice == 3) {
-                System.out.print("Enter room number: ");
-                int room = sc.nextInt();
+                System.out.print("Enter shares to sell: ");
+                int sell = sc.nextInt();
 
-                int index = room - 101;
-
-                if (index >= 0 && index < 5 && booked[index]) {
-                    booked[index] = false;
-                    names[index] = null;
-                    System.out.println("Booking cancelled!");
+                if (sell > 0 && sell <= shares) {
+                    shares = shares - sell;
+                    balance = balance + sell * price;
+                    System.out.println("Stock sold successfully!");
                 } else {
-                    System.out.println("Invalid booking!");
+                    System.out.println("Invalid shares!");
                 }
             }
 
             else if (choice == 4) {
-                for (int i = 0; i < 5; i++) {
-                    if (booked[i]) {
-                        System.out.println("Room: " + rooms[i]);
-                        System.out.println("Name: " + names[i]);
-                    }
-                }
+                System.out.println("Available Shares: " + shares);
+                System.out.println("Balance: Rs." + balance);
+                System.out.println("Total Value: Rs." + (shares * price));
             }
 
             else if (choice == 5) {
