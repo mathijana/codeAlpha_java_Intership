@@ -1,108 +1,86 @@
-import java.util.ArrayList;
 import java.util.Scanner;
 
-class Student {
-    String name;
-    int marks;
-
-    Student(String name, int marks) {
-        this.name = name;
-        this.marks = marks;
-    }
-}
-
 public class Main {
-
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        ArrayList<Student> students = new ArrayList<>();
+        int[] rooms = {101, 102, 103, 104, 105};
+        boolean[] booked = new boolean[5];
+        String[] names = new String[5];
 
-        System.out.println("================================");
-        System.out.println("     STUDENT GRADE TRACKER");
-        System.out.println("================================");
+        int choice;
 
-        System.out.print("Enter number of students: ");
-        int n = sc.nextInt();
-        sc.nextLine();
+        do {
+            System.out.println("\nHOTEL RESERVATION SYSTEM");
+            System.out.println("1. View Rooms");
+            System.out.println("2. Book Room");
+            System.out.println("3. Cancel Booking");
+            System.out.println("4. View Booking Details");
+            System.out.println("5. Exit");
 
-        // Input student details
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
 
-        for (int i = 0; i < n; i++) {
-
-            System.out.println("\nStudent " + (i + 1));
-
-            System.out.print("Enter student name: ");
-            String name = sc.nextLine();
-
-            System.out.print("Enter marks (0-100): ");
-            int marks = sc.nextInt();
-            sc.nextLine();
-
-            if (marks < 0 || marks > 100) {
-                System.out.println("Invalid marks! Enter again.");
-
-                i--;
-                continue;
+            if (choice == 1) {
+                for (int i = 0; i < 5; i++) {
+                    System.out.println("Room " + rooms[i] + " : "
+                            + (booked[i] ? "Booked" : "Available"));
+                }
             }
 
-            students.add(new Student(name, marks));
-        }
+            else if (choice == 2) {
+                System.out.print("Enter room number: ");
+                int room = sc.nextInt();
 
-        // Calculate total marks
+                int index = room - 101;
 
-        int total = 0;
-        int highest = -1;
-        int lowest = 101;
+                if (index >= 0 && index < 5 && !booked[index]) {
+                    sc.nextLine();
 
-        String topper = "";
-        String lowestStudent = "";
+                    System.out.print("Enter your name: ");
+                    names[index] = sc.nextLine();
 
-        for (Student s : students) {
-
-            total += s.marks;
-
-            if (s.marks > highest) {
-                highest = s.marks;
-                topper = s.name;
+                    booked[index] = true;
+                    System.out.println("Room booked successfully!");
+                } else {
+                    System.out.println("Room not available!");
+                }
             }
 
-            if (s.marks < lowest) {
-                lowest = s.marks;
-                lowestStudent = s.name;
+            else if (choice == 3) {
+                System.out.print("Enter room number: ");
+                int room = sc.nextInt();
+
+                int index = room - 101;
+
+                if (index >= 0 && index < 5 && booked[index]) {
+                    booked[index] = false;
+                    names[index] = null;
+                    System.out.println("Booking cancelled!");
+                } else {
+                    System.out.println("Invalid booking!");
+                }
             }
-        }
 
-        double average = (double) total / students.size();
+            else if (choice == 4) {
+                for (int i = 0; i < 5; i++) {
+                    if (booked[i]) {
+                        System.out.println("Room: " + rooms[i]);
+                        System.out.println("Name: " + names[i]);
+                    }
+                }
+            }
 
-        // Display student report
+            else if (choice == 5) {
+                System.out.println("Thank you!");
+            }
 
-        System.out.println("\n================================");
-        System.out.println("       STUDENT REPORT");
-        System.out.println("================================");
+            else {
+                System.out.println("Invalid choice!");
+            }
 
-        System.out.println("Name\t\tMarks");
-
-        for (Student s : students) {
-            System.out.println(s.name + "\t\t" + s.marks);
-        }
-
-        System.out.println("\n================================");
-        System.out.println("       PERFORMANCE SUMMARY");
-        System.out.println("================================");
-
-        System.out.println("Total Students: " + students.size());
-
-        System.out.println("Average Marks: " + average);
-
-        System.out.println("Highest Marks: " + highest);
-        System.out.println("Topper: " + topper);
-
-        System.out.println("Lowest Marks: " + lowest);
-        System.out.println("Lowest Student: " + lowestStudent);
-
-        System.out.println("================================");
+        } while (choice != 5);
 
         sc.close();
     }
